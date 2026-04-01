@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TODO App </title>
+    <style>
+          * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4a69bd;
+            font-size: 2.5rem;
+        }
+        .todo-form {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        .todo-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .todo-input:focus {
+            border-color: #4a69bd;
+        }
+        .add-btn {
+            padding: 15px 25px;
+            background: #4a69bd;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .add-btn:hover {
+            background: #3c5aa8;
+        }
+        .todo-list {
+            list-style-type: none;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .todo-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .todo-text {
+            flex: 1;
+            padding: 0 15px;
+            font-size: 18px;
+        }
+        .done {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .action-btn {
+            padding: 8px 15px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+        .check-btn {
+            background: #2ed573;
+            color: white;
+        }
+        .edit-btn {
+            background: #ffa502;
+            color: white;
+        }
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: #888;
+        }
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .empty-state .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+    </style>
+    </head>
+    <body>
+        <h1>My Todo List </h1>
+          
+        <form action="/add" method="POST" class="todo-form">
+            <input type="text" name="todo" class="todo-input" placeholder="Add a new task..." required>
+            <button type="submit" class="add-btn">Add</button>
+        </form>
+        <ul class="todo-list ">
+            {%if todos %}
+                {% for todo in todos %}
+                     <li class="todo-item">
+                        <span class="todo-text {% if todo.done %}done{% endif %}">{{ todo.task }}</span>
+                        <a href="{{ url_for('check', index=loop.index0) }}" class="action-btn check-btn">
+                            {% if todo.done %}Undo{% else %}Done{% endif %}
+                        </a>
+                        <a href="{{ url_for('edit', index=loop.index0) }}" class="action-btn edit-btn">Edit</a>
+                        <a href="{{ url_for('delete', index=loop.index0) }}" class="action-btn delete-btn">Delete</a>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <p>Your todo list is empty</p>
+                    <p>Add a new task to get started!</p>
+                </div>
+            {% endif %}
+        </ul>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+

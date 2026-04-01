@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+        <style>
+             * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4a69bd;
+        }
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+        }
+        .edit-input {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .edit-input:focus {
+            border-color: #4a69bd;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn:hover {
+            opacity: 0.8;
+        }
+        .save-btn {
+            background: #2ed573;
+            color: white;
+        }
+        .cancel-btn {
+            background: #ff4757;
+            color: white;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+        <h1>Edit Todo</h1>
+        
+        <form action="{{ url_for('edit', index=index) }}" method="POST" class="edit-form">
+            <input type="text" name="todo" class="edit-input" value="{{ todo.task }}" required>
+            <div class="btn-group">
+                <button type="submit" class="btn save-btn">Save Changes</button>
+                <a href="{{ url_for('index') }}" class="btn cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
